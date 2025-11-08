@@ -1,0 +1,38 @@
+<!-- <p>todolist works!</p> -->
+
+<div class="row">
+    <div class="col-md-6">
+       <div class="card">
+        <div class="card-body">
+            <div class="form-group">
+                <input type="text" class="form-control" #todo  placeholder="please enter a value">
+            </div>
+            <button *ngIf="!isEdit"
+            (click)="AddTodo(todo)"
+             class="btn btn-sm btn-block btn-outline-primary">Add Todo</button>
+            <button *ngIf="isEdit" (click)="onUpdate(todo)"  class="btn btn-sm btn-block btn-outline-primary">Update Todo</button>
+        </div>
+       </div>
+    </div>
+
+    <div class="col-md-6">
+      <div class="card">
+        <div class="card-body">
+            <ul class="list-group">
+                <li class="list-group-item d-flex justify-content-between" *ngFor="let todos of todoArray">
+                    <strong>{{todos.todoItem}}</strong>
+                    <div>
+                        <button
+
+                        (click)="onEdit(todos)"
+                         class="btn btn-sm btn-outline-primary mr-2">Edit</button>
+                        <button
+                        (click)="onDel(todos.todoId)"
+                         class="btn btn-sm btn-outline-danger">Remove</button>
+                    </div>
+                </li>
+            </ul>
+        </div>
+      </div>
+    </div>
+</div>
