@@ -5,12 +5,12 @@
        <div class="card">
         <div class="card-body">
             <div class="form-group">
-                <input type="text" class="form-control" #todo  placeholder="please enter a value">
+                <input type="text" class="form-control" #todo  placeholder="Please Enter a Value">
             </div>
-            <button *ngIf="!isEdit"
+            <button mat-raised-button color="primary" *ngIf="!isEdit"
             (click)="AddTodo(todo)"
-             class="btn btn-sm btn-block btn-outline-primary">Add Todo</button>
-            <button *ngIf="isEdit" (click)="onUpdate(todo)"  class="btn btn-sm btn-block btn-outline-primary">Update Todo</button>
+             >Add Todo</button>
+            <button *ngIf="isEdit" (click)="onUpdate(todo)"mat-raised-button color="accent">Update Todo</button>
         </div>
        </div>
     </div>
@@ -19,16 +19,14 @@
       <div class="card">
         <div class="card-body">
             <ul class="list-group">
-                <li class="list-group-item d-flex justify-content-between" *ngFor="let todos of todoArray">
+                <li class="list-group-item d-flex justify-content-between align-items-center" *ngFor="let todos of todoArray">
                     <strong>{{todos.todoItem}}</strong>
-                    <div>
-                        <button
-
-                        (click)="onEdit(todos)"
-                         class="btn btn-sm btn-outline-primary mr-2">Edit</button>
-                        <button
+                    <div class="btn">
+                        <button mat-raised-button color="primary"
+                        (click)="onEdit(todos)">Edit</button>
+                        <button mat-raised-button color="warn"
                         (click)="onDel(todos.todoId)"
-                         class="btn btn-sm btn-outline-danger">Remove</button>
+                         >Remove</button>
                     </div>
                 </li>
             </ul>

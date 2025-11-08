@@ -1,5 +1,6 @@
 import { Component, ElementRef, OnInit, ViewChild } from '@angular/core';
 import { Itodo } from './model/todo';
+import { MatSnackBar } from '@angular/material/snack-bar';
 
 @Component({
   selector: 'app-todolist',
@@ -24,7 +25,7 @@ return value.toString(16);
    }]
   @ViewChild('todo') eleRef! : ElementRef 
   
-  constructor() { }
+  constructor(private _snackBar: MatSnackBar) { }
 
   
 
@@ -40,6 +41,12 @@ return value.toString(16);
       console.log(todoObj)
 
       this.todoArray.push(todoObj)
+      this._snackBar.open('✅ Successfully Added', 'close', {
+  duration: 3000, 
+  horizontalPosition: 'center', 
+  verticalPosition: 'top',     
+});
+
       todoInput.value=''
     }
     
@@ -70,6 +77,11 @@ onUpdate(todo02:HTMLInputElement){
     
     let index = this.todoArray.findIndex(r=>r.todoId === UPDTE_ID)
     this.todoArray[index]=UPDTE_OBJ
+    this._snackBar.open('Successfully Updated', 'close', {
+  duration: 3000, 
+  horizontalPosition: 'center', 
+  verticalPosition: 'top',     
+});
 
 
  this.isEdit=false
@@ -87,7 +99,12 @@ onDel(todoId:String){
   console.log(index);
 
   this.todoArray.splice(index,1)
-  
+        this._snackBar.open('Successfully Deleted', 'close', {
+  duration: 3000, 
+  horizontalPosition: 'center', 
+  verticalPosition: 'top',     
+});
+
 } 
 
 }
